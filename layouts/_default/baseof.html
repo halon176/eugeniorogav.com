@@ -3,29 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}Senior Backend Engineer working on distributed systems, APIs, and cloud architecture.{{ end }}" />
+  {{ $home := .Site.Home }}
+  {{ $title := .Site.Title }}
+  {{ if eq .Kind "404" }}{{ $title = printf "404 · %s" .Site.Title }}
+  {{ else }}{{ with $home.Params.hero }}{{ $title = printf "%s · %s" $.Site.Title .role }}{{ end }}{{ end }}
+  {{ $desc := .Params.description | default $home.Params.description }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}" />
 
-  <meta property="og:title" content="{{ block "ogtitle" . }}{{ .Site.Title }}{{ end }}" />
-  <meta property="og:description" content="{{ with .Params.description }}{{ . }}{{ else }}Senior Backend Engineer working on distributed systems, APIs, and cloud architecture.{{ end }}" />
-  <meta property="og:type" content="website" />
+  {{ if eq .Kind "404" }}
+  <meta name="robots" content="noindex" />
+  {{ else }}
+  <meta property="og:title" content="{{ $title }}" />
+  <meta property="og:description" content="{{ $desc }}" />
+  <meta property="og:type" content="profile" />
   <meta property="og:url" content="{{ .Permalink }}" />
-  <meta property="og:locale" content="{{ .Site.Language.Locale }}" />
+  <meta property="og:site_name" content="{{ .Site.Title }}" />
+  <meta property="og:locale" content="{{ replace .Site.Language.Locale "-" "_" }}" />
   {{ range .Translations }}
-  <meta property="og:locale:alternate" content="{{ .Site.Language.Locale }}" />
+  <meta property="og:locale:alternate" content="{{ replace .Site.Language.Locale "-" "_" }}" />
   {{ end }}
-  <meta property="og:image" content="{{ .Site.BaseURL }}og-image.png" />
+  <meta property="og:image" content="{{ "og-image.png" | absURL }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="{{ $title }}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="{{ .Site.BaseURL }}og-image.png" />
 
   <link rel="canonical" href="{{ .Permalink }}" />
-  {{ range .Translations }}
-  <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}" />
+  {{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" />
   {{ end }}
-  <link rel="alternate" hreflang="{{ .Site.Language.Lang }}" href="{{ .Permalink }}" />
-  <link rel="alternate" hreflang="x-default" href="{{ .Site.Home.Permalink }}" />
+  <link rel="alternate" hreflang="x-default" href="{{ .Site.BaseURL }}" />
+  {{ end }}
 
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
@@ -37,28 +46,27 @@
   <link rel="shortcut icon" href="{{ "favicon.ico" | absURL }}">
   <link rel="manifest" href="{{ "site.webmanifest" | absURL }}">
 
-  {{ if eq .Site.Language.Lang "en" }}
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Eugenio Rogav",
-    "jobTitle": "Senior Backend Engineer",
-    "description": "Senior Backend Engineer working on distributed systems, APIs, and cloud architecture.",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Milan",
-      "addressCountry": "IT"
-    },
-    "sameAs": [
-      "https://www.linkedin.com/in/halon/",
-      "https://github.com/halon176",
-      "https://happybackending.com",
-      "https://www.youtube.com/channel/UC0AYdNU4NtuxWASP4Qlil7w"
-    ],
-    "url": "{{ .Site.BaseURL }}"
-  }
-  </script>
+  {{ if .IsHome }}
+  {{ with .Params.hero }}
+  {{ $sameAs := slice }}
+  {{ range .links }}{{ if ne .type "email" }}{{ $sameAs = $sameAs | append .url }}{{ end }}{{ end }}
+  {{ $languages := slice }}
+  {{ range $.Params.about.languages }}{{ $languages = $languages | append .language }}{{ end }}
+  {{ $person := dict
+    "@context" "https://schema.org"
+    "@type" "Person"
+    "name" .name
+    "jobTitle" .role
+    "description" $desc
+    "url" $.Permalink
+    "image" ("og-image.png" | absURL)
+    "address" (dict "@type" "PostalAddress" "addressLocality" .city "addressCountry" "IT")
+    "knowsLanguage" $languages
+    "sameAs" $sameAs
+  }}
+  {{ with .company }}{{ $person = merge $person (dict "worksFor" (dict "@type" "Organization" "name" .)) }}{{ end }}
+  <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+  {{ end }}
   {{ end }}
 </head>
 <body>

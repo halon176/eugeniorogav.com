@@ -3,17 +3,18 @@ title = "Eugenio Rogav"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
+enableGitInfo = true
 
 disableKinds = ["taxonomy", "term", "RSS", "section"]
 
 [languages.en]
   label = "English"
-  locale = "en_US"
+  locale = "en-US"
   weight = 1
 
 [languages.it]
   label = "Italiano"
-  locale = "it_IT"
+  locale = "it-IT"
   weight = 2
 
 [sitemap]

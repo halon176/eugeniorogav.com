@@ -1,0 +1,11 @@
+{{ define "main" }}
+<div class="layout">
+  <div class="main-col">
+    <section class="not-found">
+      <h2>404</h2>
+      <p>{{ if eq .Site.Language.Lang "it" }}Pagina non trovata.{{ else }}Page not found.{{ end }}</p>
+      <p><a href="{{ .Site.Home.RelPermalink }}">{{ if eq .Site.Language.Lang "it" }}Torna alla home{{ else }}Back to home{{ end }}</a></p>
+    </section>
+  </div>
+</div>
+{{ end }}

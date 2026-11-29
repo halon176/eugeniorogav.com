@@ -104,10 +104,11 @@ body {
   line-height: 1.35;
 }
 
-.sidebar-top .context {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+.sidebar-top .tagline {
+  font-size: 0.85rem;
+  color: var(--text);
+  line-height: 1.45;
+  margin-top: 14px;
 }
 
 .sidebar-top .location {
@@ -241,24 +242,36 @@ h2 {
   max-width: 540px;
 }
 
-/* ── Certifications ── */
-.cert-item {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
+/* ── Projects ── */
+.project + .project { margin-top: 28px; }
+
+.project h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
-.cert-item .tag {
+.project .tag {
   display: inline-block;
   font-size: 0.7rem;
   font-weight: 500;
-  color: var(--accent);
+  color: var(--text-muted);
   margin-left: 0.5rem;
 }
 
-/* ── Writing ── */
-.writing p { font-size: 0.9rem; color: var(--text-secondary); max-width: 540px; }
-.writing a { color: var(--accent); text-decoration: none; font-weight: 500; }
-.writing a:hover { text-decoration: underline; }
+.project p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  max-width: 540px;
+}
+
+.about a,
+.not-found a,
+.project a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.about a:hover,
+.not-found a:hover,
+.project a:hover { text-decoration: underline; }
 
 /* ── Footer ── */
 .main-col footer {
