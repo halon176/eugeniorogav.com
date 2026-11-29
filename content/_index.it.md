@@ -24,11 +24,11 @@ description: "Eugenio Rogav, Senior Backend Engineer a Milano. Costruisco piatta
 
 about:
   text: |
-    Da luglio 2026 lavoro in Aleph Markets alla piattaforma di trading energetico automatizzato: flussi dati in tempo reale, esecuzione degli ordini, controlli di rischio.
+    Da luglio 2026 sono backend engineer in Aleph Markets, nel trading energetico.
 
     Prima, oltre 10 anni nel software, in consulenza e da freelance: gli ultimi su microservizi, API e data pipeline in Python e Go.
 
-    Mi interessa che la piattaforma regga: dati puntuali, controlli chiari, niente sorprese in produzione.
+    Mi interessa che una piattaforma regga: dati puntuali, controlli chiari, niente sorprese in produzione.
 
   motto: "Credo nelle infrastrutture noiose e nelle interfacce chiare."
   languages:

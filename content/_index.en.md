@@ -24,7 +24,7 @@ description: "Eugenio Rogav, Senior Backend Engineer in Milan. I build real-time
 
 about:
   text: |
-    Since July 2026 I've been at Aleph Markets, working on the automated energy trading platform: real-time data flows, order execution, risk controls.
+    Since July 2026 I've been a backend engineer at Aleph Markets, in energy trading.
 
     Before that, 10+ years in software, in consulting and as a freelancer: the most recent on microservices, APIs, and data pipelines in Python and Go.
 
