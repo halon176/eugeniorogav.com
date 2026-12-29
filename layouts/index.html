@@ -43,13 +43,8 @@
       <h2>{{ if eq $.Site.Language.Lang "it" }}Progetti{{ else }}Projects{{ end }}</h2>
       {{ range . }}
         <article class="project">
-          <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>{{ with .status }}<span class="tag">{{ . }}</span>{{ end }}</h3>
+          <h3><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a></h3>
           <p>{{ .text | markdownify }}</p>
-          {{ with .stack }}
-          <div class="tech-tags">
-            {{ range . }}<span>{{ . }}</span>{{ end }}
-          </div>
-          {{ end }}
         </article>
       {{ end }}
     </section>
@@ -58,15 +53,8 @@
     {{ with .Params.techstack }}
     <section id="stack">
       <h2>{{ if eq $.Site.Language.Lang "it" }}Stack tecnico{{ else }}Tech Stack{{ end }}</h2>
-      <div class="tech-grid">
-        {{ range . }}
-          <div class="tech-cat">
-            <h3>{{ .category }}</h3>
-            <div class="tech-tags">
-              {{ range .items }}<span>{{ . }}</span>{{ end }}
-            </div>
-          </div>
-        {{ end }}
+      <div class="tech-tags">
+        {{ range . }}<span>{{ . }}</span>{{ end }}
       </div>
     </section>
     {{ end }}

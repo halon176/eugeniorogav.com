@@ -2,7 +2,7 @@
 hero:
   name: "Eugenio Rogav"
   role: "Senior Backend Engineer"
-  tagline: "I build real-time platforms and keep them running in production."
+  tagline: "I build backend systems and keep them running in production."
   location: "Milan, Italy"
   city: "Milan"
   company: "Aleph Markets"
@@ -20,15 +20,15 @@ hero:
       url: "https://www.youtube.com/channel/UC0AYdNU4NtuxWASP4Qlil7w"
       type: "youtube"
 
-description: "Eugenio Rogav, Senior Backend Engineer in Milan. I build real-time trading platforms in Python and Go. Creator of BotBarn and author of Happy Backending."
+description: "Eugenio Rogav, Senior Backend Engineer in Milan. I work in Python and Go, created BotBarn and WhyTab, and run the Happy Backending YouTube channel."
 
 about:
   text: |
-    Since July 2026 I've been a backend engineer at Aleph Markets, in energy trading.
+    Since July 2026 I've been at Aleph Markets, in energy trading. Before that, 10+ years in software, in consulting and as a freelancer: the most recent on microservices, APIs, and data pipelines in Python and Go.
 
-    Before that, 10+ years in software, in consulting and as a freelancer: the most recent on microservices, APIs, and data pipelines in Python and Go.
+    Outside work I build my own products and run them end to end, from the code to the server.
 
-    What I care about is a platform that holds up: timely data, clear controls, no surprises in production.
+    To talk about backend, bots, or connectors for AI, write to me at [me@eugeniorogav.com](mailto:me@eugeniorogav.com).
 
   motto: "I believe in boring infrastructure and clear interfaces."
   languages:
@@ -40,17 +40,14 @@ about:
 projects:
   - name: "BotBarn"
     url: "https://botbarn.dev"
-    status: "In development"
-    text: "Build and deploy Telegram bots without running a server: upload your code, BotBarn builds it into a container and keeps it running."
-    stack: ["FastAPI", "Go", "Vue", "PostgreSQL", "Podman"]
+    text: "Hosting for Telegram bots: Claude or ChatGPT writes the code, or you bring your own. It runs code written by other people, so every bot lives in an isolated container, with no root privileges and its own limits."
+  - name: "WhyTab"
+    url: "https://whytab.com"
+    text: "An expense tracker with a connector for Claude, built to keep my own accounts. You tell Claude what you spent, it writes it down and compares the month with previous ones. Claude cannot delete data or move money."
   - name: "Happy Backending"
-    url: "https://happybackending.com"
-    text: "Italian-language blog and [YouTube channel](https://www.youtube.com/channel/UC0AYdNU4NtuxWASP4Qlil7w) on backend engineering. These days mostly agentic development: MCP, patterns, evals, and tool design."
+    url: "https://www.youtube.com/channel/UC0AYdNU4NtuxWASP4Qlil7w"
+    text: "Italian-language YouTube channel on Python, FastAPI, and backend engineering."
 
-techstack:
-  - { category: "Languages", items: ["Python", "Go", "TypeScript", "SQL"] }
-  - { category: "Backend & Data", items: ["FastAPI", "Gin", "PostgreSQL", "Redis", "Kafka"] }
-  - { category: "Infrastructure", items: ["Docker", "Kubernetes", "Podman", "CI/CD", "AWS"] }
-  - { category: "How I work", items: ["API design", "System design", "Event-driven", "Observability"] }
+techstack: ["Python", "Go", "TypeScript", "PostgreSQL", "Kafka", "Kubernetes", "AWS"]
 
 ---
