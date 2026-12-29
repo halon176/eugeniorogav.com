@@ -104,13 +104,6 @@ body {
   line-height: 1.35;
 }
 
-.sidebar-top .tagline {
-  font-size: 0.85rem;
-  color: var(--text);
-  line-height: 1.45;
-  margin-top: 14px;
-}
-
 .sidebar-top .location {
   font-size: 0.78rem;
   color: var(--text-muted);
@@ -202,23 +195,6 @@ h2 {
 
 .languages strong { color: var(--text); font-weight: 600; }
 
-/* ── Tech ── */
-.tech-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.tech-tags span {
-  font-size: 0.8rem;
-  font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace;
-  color: var(--text-secondary);
-  background: var(--bg-sidebar);
-  padding: 0.1rem 0.5rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-}
-
 .motto {
   font-style: italic;
   font-size: 0.95em;
@@ -227,16 +203,24 @@ h2 {
   max-width: 540px;
 }
 
-/* ── Projects ── */
-.project + .project { margin-top: 28px; }
+/* ── Products ── */
+.product + .product { margin-top: 28px; }
 
-.project h3 {
+.product h3 {
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 4px;
 }
 
-.project p {
+.product .tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-left: 0.5rem;
+}
+
+.talks p,
+.product p {
   font-size: 0.9rem;
   color: var(--text-secondary);
   margin-bottom: 10px;
@@ -245,10 +229,12 @@ h2 {
 
 .about a,
 .not-found a,
-.project a { color: var(--accent); text-decoration: none; font-weight: 500; }
+.talks a,
+.product a { color: var(--accent); text-decoration: none; font-weight: 500; }
 .about a:hover,
 .not-found a:hover,
-.project a:hover { text-decoration: underline; }
+.talks a:hover,
+.product a:hover { text-decoration: underline; }
 
 /* ── Footer ── */
 .main-col footer {
